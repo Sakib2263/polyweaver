@@ -89,13 +89,13 @@ Install them in the default places. PolyWeaver finds them automatically. **After
 Setup does three things:
 1. **Checks your PC.** It shows `[OK]` or `[MISSING]` for each tool. If something is missing it offers to **install it for you** (answer **Y**). If you say no, it prints **NOT READY YET** with the exact step to fix it.
 2. Installs Three.js (the 3D preview library) automatically.
-3. Asks which AI apps you use (Claude, Codex, Cursor, Antigravity, ChatGPT) and connects PolyWeaver to them. Your old app settings are backed up first (`.bak` files).
+3. Asks which AI apps you use (Claude, Codex, Cursor, Antigravity, ChatGPT) and **connects PolyWeaver to them**. Your old app settings are backed up first (`.bak` files). Prefer to connect by hand, or using another app? See [Connect PolyWeaver to Your AI App](#connect-polyweaver-to-your-ai-app).
 
 When everything is ready it says **READY**.
 
 ### Step 4 — Build your first model
 
-**Ask your AI app** (after restarting it, see the table below):
+**Ask your AI app** (after restarting it, see [Connect PolyWeaver to Your AI App](#connect-polyweaver-to-your-ai-app)):
 
 > *"Check my PolyWeaver environment, build the sample pirate_captain model (lite tier, skip AO), and open PolyWeaver Studio."*
 
@@ -167,102 +167,122 @@ The same works for `UNITY_BIN` (Unity 6) and `CHROME_BIN` (browser). Only type t
 
 ---
 
-### Pick Your AI App (One-Line Setup Matrix)
+## Connect PolyWeaver to Your AI App
 
-Setup asks which apps you use. To set up just one app without the questions, run its line below (on macOS/Linux type `python3` instead of `python`). Preview any change first with `--dry-run` (for example `python setup.py --all --dry-run`).
+PolyWeaver plugs into the AI app you already use as a **tool server** (an "MCP server"). Once connected, you just ask your AI in plain words, for example *"build a cute dragon and open PolyWeaver Studio"*, and it runs Blender, the checks and Studio on your PC for you.
 
+You don't need to change anything about your AI app itself. Pick **one** way to connect:
 
-| AI App / CLI | One-Line Setup Command | What Gets Installed | Restart Needed? |
-|---|---|---|---|
-| **Antigravity App** | `python setup.py --antigravity` | Native Plugin (`plugin.json` + Rules + Skills + Logo + MCP Server + **Embedded 3D Studio Panel** in Side Pane & Sidebar) | No (instant) |
-| **Claude Desktop App** | `python setup.py --claude-desktop` | Auto-wires `polyweaver-studio` MCP server into `claude_desktop_config.json` + exports `bundles/claude-desktop/` Project Pack | Quit & reopen Claude |
-| **Claude Code CLI** | `python setup.py --claude-cli` | Installs `~/.claude/skills/` + registers `polyweaver-studio` MCP server in `~/.claude.json` | Start new `claude` session |
-| **OpenAI Codex App / CLI** | `python setup.py --codex` | Installs `~/.agents/skills/` + registers `[mcp_servers.polyweaver-studio]` in `~/.codex/config.toml` | Start new Codex session |
-| **ChatGPT Projects / GPT** | `python setup.py --chatgpt` | Exports `bundles/chatgpt-project/` (copy-paste instructions + 5 uploadable pipeline docs) | Upload to Project / GPT |
-| **Cursor** | `python setup.py --cursor` | Installs `~/.agents/skills/` + registers `polyweaver-studio` MCP server in `~/.cursor/mcp.json` | Reload window |
-| **Hivemind** | `python setup.py --hivemind /path/to/hivemind` | Installs skills into `<hivemind>/skills/` for all relay workers | No |
-| **Everything at once** | `python setup.py --all` | Configures all desktop & CLI tools above in one shot | Per app above |
+| Way | Best for | What you do |
+|---|---|---|
+| **A. Setup does it (easiest)** | Everyone | Run setup (Step 3) and pick your apps from the list. |
+| **B. One command** | Claude Code, Codex, Gemini CLI | Paste one line into a terminal (below). |
+| **C. Paste a config block** | Claude Desktop, Cursor, VS Code, Windsurf, Cline and any other app with MCP support | Paste a short block into the app's MCP settings (below). |
 
-> **Windows Desktop Shortcut:** Double-click `Launch PolyWeaver Studio.vbs` (or `Launch PolyWeaver Studio.cmd`) to open Studio immediately as a standalone desktop app window.
+In every example, replace `<polyweaver>` with the folder where you unzipped PolyWeaver, for example `C:/Users/you/Documents/polyweaver` or `/Users/you/polyweaver`. Use forward slashes `/`, even on Windows. On macOS and Linux write `python3` instead of `python`.
 
----
+### A. Let setup connect it
 
-## Detailed Setup by AI App
-
-Every MCP-capable client shares the **exact same zero-dependency Python MCP server** (`mcp/polyweaver_mcp.py`) exposing 10 local tools: `polyweaver_open_studio`, `polyweaver_env`, `polyweaver_list_assets`, `polyweaver_build`, `polyweaver_process`, `polyweaver_audit`, `polyweaver_inspect`, `polyweaver_certify`, `polyweaver_recolor`, and `polyweaver_telemetry`.
-
-### 1. Antigravity App (Native Plugin + Embedded Studio Panel)
-```bash
-# Install globally for ALL Antigravity workspaces (~/.gemini/config/plugins/polyweaver):
-python setup.py --antigravity
-
-# Or install into a single game repo (<workspace>/.agents/plugins/polyweaver):
-python setup.py --antigravity --workspace /path/to/my-unity-game
 ```
-- **No restart needed.** Open **PolyWeaver Studio** right inside Antigravity from the **Side Pane `+` menu** or the **Left Sidebar**, or ask the agent to *"Open PolyWeaver Studio"*.
-- Manage or toggle anytime under **Customizations -> Plugins -> PolyWeaver 3D Studio**.
-- Prefer skills-only without the MCP server? Run `python install-skills.py --target antigravity`.
-
-### 2. Claude Desktop App
-```bash
-python setup.py --claude-desktop
+python setup.py
 ```
-1. `setup.py` safely backs up and merges `polyweaver-studio` into your OS `claude_desktop_config.json` (Windows `%APPDATA%\Claude\`, macOS `~/Library/Application Support/Claude/`, Linux `~/.config/Claude/`).
-2. **Fully quit and reopen Claude Desktop.** You will immediately see all 10 `polyweaver_*` tools ready to run local Blender 5.3 builds, Gate A1 audits, 8-panel QA renders, Unity 6 certification, and PolyWeaver Studio (`open_browser: true`) — **no third-party MCP required**.
-3. *(Optional, for writing brand-new custom character generators inside Claude Desktop):* Create a **Claude Project**, upload the 5 markdown files from `bundles/claude-desktop/` into **Project Knowledge**, and enable a filesystem MCP pointing to your `polyweaver/core/generators/` folder.
 
-### 3. Claude Code CLI
-```bash
-python setup.py --claude-cli
-```
-- Installs `game-3d-asset-pipeline` (`v2.2.0`) and `unity-3d-reference-sheets` into `~/.claude/skills/` and registers `polyweaver-studio` in `~/.claude.json`.
-- **Token-Efficiency Tip for Claude Opus (`claude -p` or interactive):** Use **`--effort medium`** — composing from `core/anatomy_builder.py` + `core/motion_lib.py`, iterating geometry with `--skip-ao`, and inspecting via ONE `polyweaver inspect` contact sheet cut our live Claude Opus benchmark from **2.01M tokens / 37 turns** down to **717.6k tokens / 13 turns / 4.9 min** with full Unity 6 certification (`14P/0W/0F`).
+Setup lists the AI apps it found and asks which ones to connect (type the numbers, or `a` for all). It backs up each app's settings first (`.bak` files), then adds PolyWeaver. To connect a single app without the questions:
 
-### 4. OpenAI Codex App & Codex CLI
-```bash
-python setup.py --codex
-# Optional: also install workspace skills into a specific Unity/Three.js repo:
-python setup.py --codex --workspace /path/to/my-unity-game
-```
-- Installs skills into `~/.agents/skills/` (discovered automatically by both Codex CLI and the Codex Desktop App) and safely appends `[mcp_servers.polyweaver-studio]` to `~/.codex/config.toml` (backing up your existing `config.toml.bak` first).
-- Start a new Codex session and ask it to build, audit, inspect, certify, or open PolyWeaver Studio.
+| App | Command | After that |
+|---|---|---|
+| Claude Desktop app | `python setup.py --claude-desktop` | Fully quit Claude (also from the system tray) and reopen it |
+| Claude Code (terminal) | `python setup.py --claude-cli` | Start a new `claude` session |
+| Codex (CLI, IDE extension and ChatGPT desktop app) | `python setup.py --codex` | Start a new Codex session |
+| Cursor | `python setup.py --cursor` | Reload the Cursor window |
+| Antigravity | `python setup.py --antigravity` | Nothing: it shows up straight away as a plugin, with Studio in the side pane |
+| All of the above | `python setup.py --all` | As above for each app |
 
-### 5. ChatGPT (Desktop App, Web Projects & Custom GPTs)
-- **Want ChatGPT / OpenAI models to execute Blender, Unity 6 & Studio directly on your PC?** Use the **OpenAI Codex App / CLI** setup above (`python setup.py --codex`) — it uses your OpenAI/ChatGPT account with full local MCP + Blender execution.
-- **Using ChatGPT Projects or a Custom GPT (no local MCP):**
-  ```bash
-  python setup.py --chatgpt
-  ```
-  1. Open `bundles/chatgpt-project/`.
-  2. Create a **ChatGPT Project** (or Custom GPT), paste `00_PASTE_INTO_CHATGPT_INSTRUCTIONS.md` into **Instructions**, and upload files `01..05` as **Project Files**.
-  3. ChatGPT will generate ready-to-run `core/generators/<asset>.py` scripts + exact local `polyweaver.py` commands, and you simply drop the single `*_inspect.png` 8-panel QA sheet back into chat for visual review.
+Want to see what it would change first? Add `--dry-run`.
 
-### 6. Cursor & Other MCP Clients
-```bash
-python setup.py --cursor
-```
-- Installs `~/.agents/skills/` and safely merges `polyweaver-studio` into `~/.cursor/mcp.json`.
-- **Using another MCP client (Windsurf, Zed, Cline, etc.)?** Point its Stdio MCP config at:
-  ```json
-  {
-    "mcpServers": {
-      "polyweaver-studio": {
-        "command": "python",
-        "args": ["/absolute/path/to/polyweaver/mcp/polyweaver_mcp.py"],
-        "env": {
-          "POLYWEAVER_ROOT": "/absolute/path/to/polyweaver",
-          "POLYWEAVER_LIBRARY": "/absolute/path/to/polyweaver/library"
-        }
-      }
+### B. One command (terminal AI tools)
+
+| App | Command |
+|---|---|
+| **Claude Code** | `claude mcp add --scope user polyweaver-studio -- python "<polyweaver>/mcp/polyweaver_mcp.py"` |
+| **Codex** | `codex mcp add polyweaver-studio -- python "<polyweaver>/mcp/polyweaver_mcp.py"` |
+| **Gemini CLI** | `gemini mcp add --scope user polyweaver-studio python "<polyweaver>/mcp/polyweaver_mcp.py"` |
+
+Check it worked: `claude mcp list`, `codex mcp list`, or type `/mcp` inside Claude Code or Gemini CLI. You should see `polyweaver-studio`.
+
+### C. Paste a config block (desktop and editor apps)
+
+Most apps with MCP support use this same block. Add it inside the app's `mcpServers` section (merge it if the file already has other servers):
+
+```json
+{
+  "mcpServers": {
+    "polyweaver-studio": {
+      "command": "python",
+      "args": ["<polyweaver>/mcp/polyweaver_mcp.py"]
     }
   }
-  ```
+}
+```
 
-### 7. Hivemind (Multi-Agent Relay & Workers)
-```bash
+| App | Where the block goes |
+|---|---|
+| **Claude Desktop app** | Settings → Developer → Edit Config (opens `claude_desktop_config.json`). Save, then fully quit and reopen Claude. |
+| **Cursor** | `~/.cursor/mcp.json` (or Cursor Settings → MCP → add a new server). Reload the window. |
+| **VS Code (GitHub Copilot)** | Command Palette → "MCP: Add Server", or `.vscode/mcp.json` in your project. VS Code uses `"servers"` instead of `"mcpServers"` there. |
+| **Gemini CLI** | `~/.gemini/settings.json` |
+| **Windsurf, Cline, Zed and others** | The app's MCP settings file. Use the same block. |
+| **Codex (if you prefer editing the file)** | `~/.codex/config.toml`, in TOML instead of JSON: |
+
+```toml
+[mcp_servers.polyweaver-studio]
+command = "python"
+args = ["<polyweaver>/mcp/polyweaver_mcp.py"]
+```
+
+### Check that it's connected
+
+Start a new chat and ask:
+
+> *"Check my PolyWeaver environment."*
+
+The AI should call the `polyweaver_env` tool and tell you which tools are installed and where models will be saved. If it says it has no such tool, the app hasn't loaded PolyWeaver yet: fully restart the app, then check the path in your config points at a real `mcp/polyweaver_mcp.py` file.
+
+### What you can ask once it's connected
+
+| Ask | What happens |
+|---|---|
+| *"Build the pirate_captain sample, lite tier, and open Studio."* | Builds a test model in Blender and opens the 3D viewer |
+| *"Make a small cute dragon for my casual game, standard tier."* | The AI writes a new model recipe, builds it and checks it (needs an app that can write files: Claude Code, Codex, Cursor, Antigravity, or Claude Desktop with a file-access connector) |
+| *"Import and fix D:/models/robot.fbx for Unity."* | Rescales, grounds and cleans an existing model |
+| *"Check dice_dragon_standard in Unity 6."* | Runs the real Unity 6 check (needs Unity installed) |
+| *"Make a red version of my dragon."* | Recolours the model's parts into a new file |
+| *"List my PolyWeaver models."* | Shows every model with triangle count and check results |
+
+The 10 tools the AI gets: `polyweaver_env`, `polyweaver_build`, `polyweaver_process`, `polyweaver_audit`, `polyweaver_inspect`, `polyweaver_certify`, `polyweaver_recolor`, `polyweaver_list_assets`, `polyweaver_open_studio` and `polyweaver_telemetry`.
+
+**Better results with skills:** setup also installs two PolyWeaver **skills** (step-by-step instructions for the AI) for Claude Code, Codex, Cursor and Antigravity. They teach the AI how to write good model recipes. Install them on their own with `python install-skills.py --target claude` (or `codex`, `cursor`, `antigravity`, `all`).
+
+### ChatGPT on the web (no local tools)
+
+ChatGPT on the web can't run programs on your PC. Run `python setup.py --chatgpt`, then:
+1. Open the new `bundles/chatgpt-project/` folder.
+2. Create a ChatGPT Project (or Custom GPT). Paste `00_PASTE_INTO_CHATGPT_INSTRUCTIONS.md` into its instructions and upload the other files.
+3. ChatGPT writes the model recipe and the exact commands. You run them in a terminal and drop the `*_inspect.png` picture back into the chat for review.
+
+If you have the ChatGPT desktop app or Codex, connect it with option B or C instead; then it can run everything itself.
+
+### Claude Desktop extras
+
+For writing brand-new model recipes inside Claude Desktop, also create a Claude Project and upload the files from `bundles/claude-desktop/` (made by `--claude-desktop`) into its Project Knowledge.
+
+### Hivemind (multi-agent relay)
+
+```
 python setup.py --hivemind /path/to/hivemind
 ```
-Then ensure your `<hivemind>/skills/index.yaml` includes:
+
+Then make sure your `<hivemind>/skills/index.yaml` includes:
 
 ```yaml
   - name: game-3d-asset-pipeline
@@ -276,7 +296,16 @@ Then ensure your `<hivemind>/skills/index.yaml` includes:
     workers: true
     license: PolyForm-Strict-1.0.0
 ```
-See [hivemind/polyweaver-worker-contract.md](./hivemind/polyweaver-worker-contract.md) for copy-paste relay job cards and machine-readable gate outputs (`*_a1_qa.json`, `*_motion_qa.json`, `*_unity_qa.json`).
+
+See [hivemind/polyweaver-worker-contract.md](./hivemind/polyweaver-worker-contract.md) for relay job cards and the check files each build writes (`*_a1_qa.json`, `*_motion_qa.json`, `*_unity_qa.json`).
+
+### Without any AI app
+
+Everything also works on its own from a terminal. See the [Core CLI Reference](#core-cli-reference) below, or open Studio with `python polyweaver.py studio`. On Windows you can double-click **`Launch PolyWeaver Studio.cmd`**.
+
+**Token tip for Claude Code:** `--effort medium` plus building from the shared PolyWeaver modules, using `--skip-ao` while shaping, and checking with one `inspect` picture cut a Claude Opus test from 2.01M tokens / 37 turns to 717.6k tokens / 13 turns.
+
+---
 
 ### Environment Variables (Optional)
 
