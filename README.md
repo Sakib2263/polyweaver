@@ -393,7 +393,7 @@ Verified head-to-head on identical reference plates (`target_hero_closeup.jpg` +
 
 ### 3-Model Building Progression Benchmark (**Sweet Lab Levels 1–5**, Blind Head-to-Head)
 
-All three agents received the exact same 5-level `Sweet Lab (Research)` reference chart and PolyWeaver engine cheat sheet, strictly forbidden from reading each other's generators. **Browse & download all 15 `.glb` + 15 `.fbx` models, real Unity 6 renders, and full 3-model comparisons in [`examples/sweet_lab/`](https://github.com/Sakib2263/polyweaver/tree/main/examples/sweet_lab/README.md)!**
+All three agents received the exact same 5-level `Sweet Lab (Research)` reference chart and PolyWeaver engine cheat sheet, strictly forbidden from reading each other's generators. **Browse & download all 15 `.glb` + 15 `.fbx` models, real Unity 6 renders, and full 3-model comparisons in [`examples/sweet_lab/`](https://github.com/Sakib2263/polyweaver/blob/main/examples/sweet_lab/README.md)!**
 
 ![Sweet Lab Levels 1-4 Progression](docs/images/sweet_lab_lvl1_4.png)
 ![3-Model Sweet Lab Level 5 Comparison: Antigravity vs Claude Opus 5.5 vs OpenAI Codex](docs/images/sweet_lab_3way_lvl5.png)
@@ -414,7 +414,7 @@ A round baby dragon made for a casual dice game: big eyes, horns, bat wings, spa
 python polyweaver.py build dice_dragon --tier standard --palette classic   # or ember / mint
 ```
 
-![Dice Dragon in 3 colours](https://github.com/Sakib2263/polyweaver/tree/main/examples/dice_dragon/dice_dragon_colours.png)
+![Dice Dragon in 3 colours](https://raw.githubusercontent.com/Sakib2263/polyweaver/main/examples/dice_dragon/dice_dragon_colours.png)
 
 `standard` tier: 3,796 triangles, 21 bones, Idle / Walk / Run / Jump / Wave animations, Gate A1 PASS, Unity 6 **Unity-ready (14P / 1W / 0F)**. Download the `.glb` and `.fbx` from [`examples/dice_dragon/`](https://github.com/Sakib2263/polyweaver/tree/main/examples/dice_dragon/).
 

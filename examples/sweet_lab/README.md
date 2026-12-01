@@ -42,7 +42,7 @@ All three AI harnesses received the exact same cropped 5-level **Sweet Lab (Rese
 
 ## Individual 5-Level Progressions & Downloadable Files
 
-### 1. Antigravity (Gemini) — [`antigravity_gemini/`](./antigravity_gemini/) · Generator: [`sweet_lab.py`](../../core/generators/sweet_lab.py)
+### 1. Antigravity (Gemini) — [`antigravity_gemini/`](./antigravity_gemini/) · Generator: `sweet_lab` (included in the app download)
 - **Strengths:** Best compact mobile-game silhouette & chunkiness (`2.0m → 3.0m` footprint), saturated candy-fantasy palette, bold golden orbital rings, open spellbook on front steps, fastest (`285s`), lowest cost (`~$0.36`).
 - **Files:** `sweet_lab_lvl1..5.glb` & `.fbx`, `sweet_lab_lvl5_unity_qa.json`.
 
@@ -55,7 +55,7 @@ All three AI harnesses received the exact same cropped 5-level **Sweet Lab (Rese
 
 ---
 
-### 2. Claude Code CLI (`claude-opus-5-5`) — [`claude_opus/`](./claude_opus/) · Generator: [`sweet_lab_claude.py`](../../core/generators/sweet_lab_claude.py)
+### 2. Claude Code CLI (`claude-opus-5-5`) — [`claude_opus/`](./claude_opus/)
 - **Strengths:** Crisp arched stained-glass purple windows on all 4 facades, front lawn stepping stones, striped pink/white study awning, clean conical L4 turret, 0 open edges across all 5 levels.
 - **Optimization Notes:** Drifted to `2×` scale (`7.86m` wide -> thinner rings/eaves) and spent most of its `$2.23` budget writing 780 lines of raw BMesh boilerplate from scratch (`64k` output tokens + `56k` cache write). Using shared building primitives + Claude Sonnet cuts cost by **70–85%** while keeping identical geometric precision.
 - **Files:** `sweet_lab_claude_lvl1..5.glb` & `.fbx`, `sweet_lab_claude_lvl5_unity_qa.json`.
@@ -69,7 +69,7 @@ All three AI harnesses received the exact same cropped 5-level **Sweet Lab (Rese
 
 ---
 
-### 3. OpenAI Codex CLI (`codex-cli`) — [`openai_codex/`](./openai_codex/) · Generator: [`sweet_lab_codex.py`](../../core/generators/sweet_lab_codex.py)
+### 3. OpenAI Codex CLI (`codex-cli`) — [`openai_codex/`](./openai_codex/)
 - **Strengths:** Clean `228`-line generator, 100% Unity 6 ready (`9P/0W/0F`, `0.0 mm` grounding, `0` open edges), `3×` cheaper than Claude Opus (`$0.73`).
 - **Optimization Notes:** Kept a flat slab roof on Levels 3–5 instead of the pitched pink gable portico, used paler pastel colors, and ran `42` separate shell commands (`3.08M` cache reads). Chaining build/audit/inspect into 1 command per pass and using shared building primitives solves both visual fidelity and token efficiency.
 - **Files:** `sweet_lab_codex_lvl1..5.glb` & `.fbx`, `sweet_lab_codex_lvl5_unity_qa.json`.
