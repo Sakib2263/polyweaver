@@ -1,0 +1,49 @@
+{
+    "status": "Unity-ready",
+    "unityVersion": "6000.3.17f1",
+    "fbxFile": "sweet_lab_lvl5.fbx",
+    "assetClass": "environment",
+    "shaderMode": "stylized_wrapped",
+    "wrapFactor": 0.44999998807907107,
+    "passed": 9,
+    "warnings": 0,
+    "failures": 0,
+    "triangles": 5932,
+    "vertices": 16268,
+    "boneCount": 0,
+    "avatarValid": false,
+    "isHuman": false,
+    "mappedHumanoidBones": 0,
+    "requiredHumanoidBones": 0,
+    "restHeightM": 3.1519999504089357,
+    "restMinYmm": 0.0,
+    "materialSlots": [
+        "mat_base_garden",
+        "mat_elixir_purple",
+        "mat_icing_pink",
+        "mat_icing_white",
+        "mat_walls_biscuit",
+        "mat_wood_gold"
+    ],
+    "clips": [],
+    "passList": [
+        "FBX imported cleanly in Unity 6000.3.17f1 (Generic)",
+        "Unity mesh loaded: 5932 tris, 16268 verts, 0 rig bones",
+        "All Unity submeshes include valid vertex normals.",
+        "All Unity submeshes include valid UV0 coordinates.",
+        "All 6 material slot(s) compiled cleanly in Unity (zero pink/error shaders).",
+        "All material slots satisfy semantic mat_* contract (mat_base_garden, mat_elixir_purple, mat_icing_pink, mat_icing_white, mat_walls_biscuit, mat_wood_gold).",
+        "Unity rest-pose grounding clean (minY = 0.0 mm, height = 3.152 m).",
+        "Captured 4 real Unity 6 camera render(s).",
+        "Zero Unity Editor console errors or exceptions during import & playback."
+    ],
+    "warnList": [],
+    "failList": [],
+    "renders": [
+        "<library>/environments\\sweet_lab\\exports\\unity_renders\\sweet_lab_lvl5\\unity_01_front.png",
+        "<library>/environments\\sweet_lab\\exports\\unity_renders\\sweet_lab_lvl5\\unity_02_iso.png",
+        "<library>/environments\\sweet_lab\\exports\\unity_renders\\sweet_lab_lvl5\\unity_03_side.png",
+        "<library>/environments\\sweet_lab\\exports\\unity_renders\\sweet_lab_lvl5\\unity_04_back.png"
+    ],
+    "certifiedAtUtc": "2026-11-29T08:16:35.8609136Z"
+}

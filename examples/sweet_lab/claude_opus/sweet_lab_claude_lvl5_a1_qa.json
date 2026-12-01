@@ -1,0 +1,57 @@
+{
+  "status": "WARN",
+  "file": "<library>/environments\\sweet_lab\\exports\\sweet_lab_claude_lvl5.glb",
+  "tier": "hero",
+  "assetClass": "environment",
+  "metrics": {
+    "triangles": 5586,
+    "vertices": 16566,
+    "nodes": 1,
+    "meshNodes": 1,
+    "materials": [
+      "mat_walls_biscuit",
+      "mat_icing_white",
+      "mat_icing_pink",
+      "mat_elixir_purple",
+      "mat_wood_gold",
+      "mat_base_garden"
+    ],
+    "textures": [
+      {
+        "index": 0,
+        "name": "sweet_lab_claude_lvl5_detail",
+        "mimeType": "image/png",
+        "width": 1024,
+        "height": 1024
+      }
+    ],
+    "skins": 0,
+    "bones": 0,
+    "animations": [],
+    "dimensionsMeters": {
+      "widthX": 7.86,
+      "heightY": 6.164,
+      "depthZ": 6.46,
+      "minY": 0,
+      "maxY": 6.164
+    },
+    "fileSizeMB": 1.21,
+    "extensionsUsed": [
+      "EXT_meshopt_compression"
+    ]
+  },
+  "motionQa": null,
+  "passes": [
+    "File size 1.21 MB within budget (4.5 MB).",
+    "Materials (6/6): mat_walls_biscuit, mat_icing_white, mat_icing_pink, mat_elixir_purple, mat_wood_gold, mat_base_garden",
+    "All primitives include vertex normals.",
+    "All primitives include TEXCOORD_0 UVs.",
+    "All material slots follow semantic 'mat_*' contract (mat_walls_biscuit, mat_icing_white, mat_icing_pink, mat_elixir_purple, mat_wood_gold, mat_base_garden).",
+    "Clean floor grounding (minY = 0m).",
+    "Metric scale healthy (7.86m W x 6.164m H x 6.46m D)."
+  ],
+  "warnings": [
+    "Triangles 5586 above target (3500) but within hard max (6500)."
+  ],
+  "failures": []
+}
