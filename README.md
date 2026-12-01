@@ -259,7 +259,7 @@ The AI should call the `polyweaver_env` tool and tell you which tools are instal
 | *"Make a red version of my dragon."* | Recolours the model's parts into a new file |
 | *"List my PolyWeaver models."* | Shows every model with triangle count and check results |
 
-The 10 tools the AI gets: `polyweaver_env`, `polyweaver_build`, `polyweaver_process`, `polyweaver_audit`, `polyweaver_inspect`, `polyweaver_certify`, `polyweaver_recolor`, `polyweaver_list_assets`, `polyweaver_open_studio` and `polyweaver_telemetry`.
+The main tools the AI gets: `polyweaver_env`, `polyweaver_build`, `polyweaver_process`, `polyweaver_audit`, `polyweaver_inspect`, `polyweaver_certify`, `polyweaver_recolor`, `polyweaver_list_assets`, `polyweaver_open_studio` and `polyweaver_telemetry`.
 
 **Better results with skills:** setup also installs two PolyWeaver **skills** (step-by-step instructions for the AI) for Claude Code, Codex, Cursor and Antigravity. They teach the AI how to write good model recipes. Install them on their own with `python install-skills.py --target claude` (or `codex`, `cursor`, `antigravity`, `all`).
 
