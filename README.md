@@ -41,6 +41,55 @@ Made by **Sakib Hasan** · [thesakibhasan.com](https://thesakibhasan.com) · Lic
 
 ---
 
+## How You Use PolyWeaver
+
+There are three ways to use PolyWeaver. Most people use the first two and never type a command.
+
+### 1. Just ask your AI app
+
+After setup, PolyWeaver is a tool (plugin) inside the AI app you already use. You talk to it like normal; the AI builds, checks and shows the model on your PC.
+
+| App | How it shows up | What you do |
+|---|---|---|
+| **Claude desktop app** | PolyWeaver tools appear in your chats | Ask in any chat, for example *"Make a cute baby dragon for my dice game and show it to me."* Claude builds it in Blender, checks it, and opens PolyWeaver Studio so you can look at it. |
+| **ChatGPT desktop app** | PolyWeaver appears under the app's MCP servers (it shares its settings with Codex) | Ask the same way. If the app asks you to allow the tool the first time, allow it. |
+| **Antigravity** | A **PolyWeaver 3D Studio** plugin, with Studio built into the side pane and the left sidebar | Ask the agent, or open **PolyWeaver Studio** from the side pane's **+** menu and work in it directly. |
+| **Claude Code, Codex, Cursor, Gemini CLI** | PolyWeaver tools plus PolyWeaver skills | Ask in your session. These apps can also write brand-new model recipes for things that don't exist yet. |
+| **ChatGPT on the web** | No tools (it can't run programs on your PC) | Use the ChatGPT Project pack instead; see [ChatGPT on the web](#chatgpt-on-the-web-no-local-tools). |
+
+Things you can ask:
+
+- *"Build the pirate sample and open Studio."*
+- *"Make a small round slime monster, low detail for mobile."*
+- *"Show me all my PolyWeaver models."*
+- *"Make a red version of dice_dragon."*
+- *"Fix this model for Unity: D:/models/robot.fbx"*
+- *"Check my dragon in Unity 6."*
+
+Setup connects the apps for you. To connect one by hand, see [Connect PolyWeaver to Your AI App](#connect-polyweaver-to-your-ai-app).
+
+### 2. Use PolyWeaver Studio (the app, no AI chat needed)
+
+Studio is PolyWeaver's own app window. Open it by double-clicking **`Launch PolyWeaver Studio.cmd`** (Windows), by asking your AI *"open PolyWeaver Studio"*, or from the Antigravity side pane.
+
+| Part of Studio | What it does |
+|---|---|
+| **3D Viewport** | Pick a model from the list at the top to see it in 3D. Rotate it, and play its animations (Idle, Walk, Run, Jump, Wave) from the menu at the bottom. Compare 2 to 4 models side by side with **2-Way / 3-Way / 4-Way**. |
+| **+ Create** | Describe the model you want, paste up to 4 reference pictures (Ctrl+V), then click **Generate**. Studio hands the job to an AI tool on your PC (Claude Code, Codex, Gemini CLI and others) and opens the finished model by itself. Only using a chat app? Click **Copy Agent Handoff**, paste it into Claude, ChatGPT or Antigravity, and Studio opens the model as soon as it's ready. |
+| **Part Colors** | Change the colour of each part (body, belly, horns...) and see it live. |
+| **Style Recipe** | Change the look (faceted, smooth, hand-painted...) and detail level, then click **Rebuild in Blender**. |
+| **Certify in Unity 6** | Checks the model in real Unity and shows the result and Unity pictures (needs Unity 6). |
+| **Import / Fix External Mesh** | Drop in any `.glb`, `.gltf` or `.fbx` (for example from another AI 3D tool) to fix its size, grounding and textures for games. |
+| **Folders** | Add other folders on your PC so Studio shows those models too. |
+
+Your models are saved as files you can open anywhere; see [Where Your Models Are Saved](#where-your-models-are-saved).
+
+### 3. Use the terminal (advanced)
+
+Every action also works as a command, for scripts and power users. See the [Core CLI Reference](#core-cli-reference).
+
+---
+
 ## Start Here: Step-by-Step Setup (No Experience Needed)
 
 Follow these steps in order. It takes about 15–20 minutes, most of it downloads. Everything is free.
@@ -93,26 +142,19 @@ Setup does three things:
 
 When everything is ready it says **READY**.
 
-### Step 4 — Build your first model
+### Step 4 — Make your first model
 
-**Ask your AI app** (after restarting it, see [Connect PolyWeaver to Your AI App](#connect-polyweaver-to-your-ai-app)):
+Pick the way you like (see [How You Use PolyWeaver](#how-you-use-polyweaver)):
 
-> *"Check my PolyWeaver environment, build the sample pirate_captain model (lite tier, skip AO), and open PolyWeaver Studio."*
-
-**Or use a terminal**, opened inside the `polyweaver` folder:
-
-- **Windows:** open the folder in File Explorer, click the address bar, type `cmd`, press Enter.
-- **macOS:** right-click the folder → **Services → New Terminal at Folder** (missing? see [macOS Notes](#macos-notes)).
-- **Linux:** right-click inside the folder → **Open in Terminal**.
-
-Then run (on macOS/Linux type `python3` instead of `python`):
-
-```
-python polyweaver.py build pirate_captain --tier lite --skip-ao
-python polyweaver.py studio
-```
-
-The build takes a few seconds and ends with **`Saved to:`** and the list of files it made. `studio` opens PolyWeaver Studio in your browser so you can look at the model. On Windows you can also double-click **`Launch PolyWeaver Studio.cmd`**.
+- **In your AI app:** restart the app after setup (fully quit Claude and reopen it), then ask:
+  > *"Check my PolyWeaver environment, build the pirate_captain sample (lite tier) and open PolyWeaver Studio."*
+- **In PolyWeaver Studio:** double-click **`Launch PolyWeaver Studio.cmd`** (Windows) and pick a sample model from the list at the top. To make a new one, go to **+ Create**, describe it and click **Generate**.
+- **In a terminal**, opened inside the `polyweaver` folder (Windows: click File Explorer's address bar, type `cmd`, press Enter; macOS: right-click the folder → **Services → New Terminal at Folder**, see [macOS Notes](#macos-notes)):
+  ```
+  python polyweaver.py build pirate_captain --tier lite --skip-ao
+  python polyweaver.py studio
+  ```
+  On macOS/Linux type `python3`. The build ends with **`Saved to:`** and the list of files it made.
 
 ### Step 5 — Find your files
 
