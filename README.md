@@ -160,6 +160,12 @@ Pick the way you like (see [How You Use PolyWeaver](#how-you-use-polyweaver)):
 
 Models are saved in the **`library`** folder inside `polyweaver` (see [Where Your Models Are Saved](#where-your-models-are-saved)). Open the `.fbx` in Unity, the `.glb` in Three.js or any 3D viewer, and the `.blend` in Blender.
 
+### Updating PolyWeaver
+
+- **Automatic notice in Studio:** When a newer release is published on GitHub, PolyWeaver Studio shows an **`↑ vX.Y.Z`** button in the top bar with a 1-click **Update Now** option (set `POLYWEAVER_NO_UPDATE_CHECK=1` if you want Studio completely offline).
+- **One command from terminal:** Run `python polyweaver.py update` (or `python polyweaver.py update --check` to check without installing). It downloads the official release ZIP from GitHub and updates runtime files in-place while keeping your `library/` models, `polyweaver.local.json`, and `node_modules/` untouched.
+- **Manual update:** Download the newest `polyweaver-v….zip` from [Releases](https://github.com/Sakib2263/polyweaver/releases/latest) and extract it over your folder, then re-run `Setup PolyWeaver` if new skills or MCP tools were added.
+
 ### macOS Notes
 
 - **Type `python3`, not `python`**, in every command in this README (macOS has no `python` command).
