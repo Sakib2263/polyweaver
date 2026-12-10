@@ -6,6 +6,8 @@
 
 Made by **Sakib Hasan** · [thesakibhasan.com](https://thesakibhasan.com) · Licence: [PolyForm Strict 1.0.0](./LICENSE) (free for personal and non-commercial use; no commercial use, no modified or derived versions)
 
+[![M8ven Verified](https://m8ven.ai/badge/mcp/sakib2263/polyweaver?variant=verified)](https://m8ven.ai/mcp/sakib2263/polyweaver?s=readme)
+
 **PolyWeaver** is a **100% local, zero-paid-API** Blender 5.2+/5.3 modeling, rigging, grounded-animation, detail-baking, real **Unity 6 headless certification**, and interactive **WebGL Comparison Studio** designed to work seamlessly with **Antigravity**, **Claude Code CLI**, **Claude Desktop**, **Hivemind**, **Codex**, **OpenCode**, and **Cursor**.
 
 ![PolyWeaver Studio v3 Workbench](docs/images/studio_workbench.png)
