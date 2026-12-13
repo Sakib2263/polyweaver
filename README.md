@@ -29,7 +29,8 @@ Made by **Sakib Hasan** · [thesakibhasan.com](https://thesakibhasan.com) · Lic
 - **Sculpted Stylized Craft + Live Part Recoloring:** Shared character-agnostic builders (`core/anatomy_builder.py`, `core/stylized_craft.py`) construct unified mirrored landmark faces, curled hands, alternating-diagonal cloth facets, and stepped-heel boots, then bake ONE multiplicative Cycles detail map (`*_detail.png` = Warm AO × Curvature × Gradient × Facet Shimmer via `Mix(MULTIPLY, Tex, PartColor)`) + RGBA Color-ID mask (`*_mask.png`) so every semantic `mat_*` slot stays **100% recolorable** in Studio, Three.js, and Unity 6.
 - **Fluid Zero-Clip Biomechanical Animations (`core/motion_lib.py`):** 23-bone Unity 6 Humanoid rig + shared-torso anti-clip weight solver + per-frame world-space Ground-Contact Solver (`Idle`, `Walk`, `Run`, `Jump`, `Wave_Greet`) verified to **`0.0 mm` underground clip** in real Unity 6 `PlayableGraph`.
 - **Single-Image 8-Panel QA Contact Sheet (`polyweaver inspect`):** Captures `Front | Side | Back | Face Front | Face Side | Walk | Run | Wave` in one 1600×900 PNG — cutting AI visual-QA image tokens by **~90%**.
-- **External `.fbx` / `.glb` / `.gltf` / `.obj` Support:** Drag-and-drop preview inside Studio (`FBXLoader` + `GLTFLoader` + `MeshoptDecoder`) and one-click Blender 5.3 scale/grounding/decimation/baking fixes (`polyweaver process`).
+- **External `.fbx` / `.glb` / `.gltf` / `.obj` Support + Zero-Download Auto-Rig (`v3.8.0`):** Drag-and-drop preview inside Studio (`FBXLoader` + `GLTFLoader` + `MeshoptDecoder`), multi-style retopo/baking (`--style-mode lowpoly|stylized|detailed|realistic`), and one-flag **`--auto-rig`** that binds unrigged characters to a 21-bone Unity 6 Humanoid rig + grounded NLA clips (`Idle/Walk/Run/Jump/Wave_Greet`) at `$0`.
+- **Optional Local Neural Image-to-3D (`TencentARC/Pixal3D`, `v3.8.0`):** Plug in MIT **`Pixal3D`**, **`trellis.cpp`** (6–10 GB GGUF), or a local/remote Gradio/ComfyUI URL via `polyweaver.local.json` (`polyweaver.py pixal3d` / Studio `Pixal3D` provider / `polyweaver_pixal3d` MCP) with automatic GPU VRAM detection (`--low_vram` on `<=16 GB`), Ollama LLM VRAM handoff, and 4-view orthographic sheet auto-slicing — keeping PolyWeaver's core install tiny (`~5 MB`).
 - **Built-In Live Status, Local Run Logs & Per-Project / Per-Model Telemetry:** Track every Blender build, Gate A1 audit, 8-panel QA capture, and Unity 6 certification in local per-project `run_log.jsonl` + `_run_logs.jsonl` files and compare Antigravity, Claude, and Codex head-to-head on exact token counts, USD cost, speed, and quality (`Logs` & `Telemetry` tabs in Studio + Antigravity MCP App).
 
 <details>
@@ -496,6 +497,36 @@ python polyweaver.py build dice_dragon --tier standard --palette classic   # or 
 ![Dice Dragon in 3 colours](https://raw.githubusercontent.com/Sakib2263/polyweaver/main/examples/dice_dragon/dice_dragon_colours.png)
 
 `standard` tier: 3,796 triangles, 21 bones, Idle / Walk / Run / Jump / Wave animations, Gate A1 PASS, Unity 6 **Unity-ready (14P / 1W / 0F)**. Download the `.glb` and `.fbx` from [`examples/dice_dragon/`](https://github.com/Sakib2263/polyweaver/tree/main/examples/dice_dragon/).
+
+---
+
+## Optional: Local Neural Image-to-3D (`TencentARC/Pixal3D`) & Auto-Rig (`v3.8.0+`)
+
+PolyWeaver stays lightweight (`~5 MB`, zero PyTorch bloat) while letting you optionally plug in MIT **[TencentARC/Pixal3D](https://github.com/TencentARC/Pixal3D)** (or `trellis.cpp` / a Gradio or ComfyUI URL) for `$0` local neural Image-to-3D across **low-poly, stylized, detailed, and realistic** styles — automatically piped through Blender 5.3 retopo, baking, optional **`--auto-rig`** (21-bone Unity 6 Humanoid + grounded `Idle/Walk/Run/Jump/Wave_Greet`), and Gate A1 QA.
+
+1. Check your GPU VRAM & detected backends:
+   ```bash
+   python polyweaver.py pixal3d --check
+   ```
+2. Point `polyweaver.local.json` at **one** optional backend:
+   ```json
+   {
+     "pixal3dDir": "/path/to/Pixal3D",
+     "pixal3dPython": "/path/to/Pixal3D/.venv/Scripts/python.exe"
+   }
+   ```
+   *(Or set `"pixal3dCppBin": "trellis-cli"` for 6–10 GB GGUF, or `"pixal3dUrl": "http://127.0.0.1:7860"` for a local/remote server. On `<=16 GB` GPUs like RTX 3060 12 GB, PolyWeaver automatically enables `--low_vram`, `--resolution 1024`, `ATTN_BACKEND=sdpa`, and unloads Ollama local LLMs before inference.)*
+3. Run from CLI, MCP (`polyweaver_pixal3d`), or Studio **+ Create** (`Pixal3D Local Neural Image-to-3D`):
+   ```bash
+   # Single concept image -> realistic PBR + LOD1/LOD2
+   python polyweaver.py pixal3d --image concept.png --name hero_prop --class prop --tier hero --style-mode realistic
+
+   # 4-view orthographic sheet -> auto-sliced multi-view + 21-bone Unity 6 Humanoid auto-rig + animations!
+   python polyweaver.py pixal3d --sheet-4view master_4view.png --name knight --class character --tier standard --style-mode stylized --auto-rig
+
+   # Already have ANY unrigged .glb/.fbx character? Auto-rig + animate locally at $0:
+   python polyweaver.py process raw_character.glb --name knight --class character --tier standard --style-mode stylized --auto-rig --bake
+   ```
 
 ---
 
