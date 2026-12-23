@@ -1,6 +1,6 @@
-# Hivemind Integration Contract — PolyWeaver (`model-3d` / `asset` Tool)
+# Relvark Integration Contract — PolyWeaver (`model-3d` / `asset` Tool)
 
-Any Hivemind lead agent or relay worker (`codex`, `opencode`, `agy`, `claude`) building a Unity 6 or Three.js game can invoke **PolyWeaver** deterministically as an external CLI asset studio.
+Any Relvark lead agent or relay worker (`codex`, `opencode`, `agy`, `claude`) building a Unity 6 or Three.js game can invoke **PolyWeaver** deterministically as an external CLI asset studio.
 
 ## Standard Paths
 - **CLI Root:** `{POLYWEAVER_ROOT}/polyweaver.py`
@@ -20,7 +20,7 @@ check: python3 polyweaver.py audit {POLYWEAVER_LIBRARY}/characters/my_character/
 Task: Create generator core/generators/my_character.py from Gate 0 ortho references in {POLYWEAVER_LIBRARY}/characters/my_character/refs_ortho/. Build lite/standard/hero tiers with semantic mat_* slots, Humanoid rig, and grounded Idle/Walk/Run/Jump/Wave animations passing motion_qa.json (0 underground clipping).
 ```
 
-## Machine-Readable Outputs For Hivemind Gates
+## Machine-Readable Outputs For Relvark Gates
 Every `polyweaver build` or `polyweaver process` run produces:
 1. `exports/<name>_<tier>.glb` (Three.js Meshopt) & `exports/<name>_<tier>.fbx` (Unity 6 Mecanim)
 2. `exports/<name>_<tier>_motion_qa.json` — per-frame `min_z_mm`, `loop_seam_delta_mm`, `clearance_ok`, and strict `status: "PASS" | "FAIL"`

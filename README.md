@@ -8,7 +8,7 @@ Made by **Sakib Hasan** · [thesakibhasan.com](https://thesakibhasan.com) · Lic
 
 [![M8ven Verified](https://m8ven.ai/badge/mcp/sakib2263/polyweaver?variant=verified)](https://m8ven.ai/mcp/sakib2263/polyweaver?s=readme)
 
-**PolyWeaver** is a **100% local, zero-paid-API** Blender 5.2+/5.3 modeling, rigging, grounded-animation, detail-baking, real **Unity 6 headless certification**, and interactive **WebGL Comparison Studio** designed to work seamlessly with **Antigravity**, **Claude Code CLI**, **Claude Desktop**, **Hivemind**, **Codex**, **OpenCode**, and **Cursor**.
+**PolyWeaver** is a **100% local, zero-paid-API** Blender 5.2+/5.3 modeling, rigging, grounded-animation, detail-baking, real **Unity 6 headless certification**, and interactive **WebGL Comparison Studio** designed to work seamlessly with **Antigravity**, **Claude Code CLI**, **Claude Desktop**, **Relvark**, **Codex**, **OpenCode**, and **Cursor**.
 
 ![PolyWeaver Studio v3 Workbench](docs/images/studio_workbench.png)
 
@@ -327,13 +327,13 @@ If you have the ChatGPT desktop app or Codex, connect it with option B or C inst
 
 For writing brand-new model recipes inside Claude Desktop, also create a Claude Project and upload the files from `bundles/claude-desktop/` (made by `--claude-desktop`) into its Project Knowledge.
 
-### Hivemind (multi-agent relay)
+### Relvark (multi-agent relay)
 
 ```
-python setup.py --hivemind /path/to/hivemind
+python setup.py --relvark /path/to/relvark
 ```
 
-Then make sure your `<hivemind>/skills/index.yaml` includes:
+Then make sure your `<relvark>/skills/index.yaml` includes:
 
 ```yaml
   - name: game-3d-asset-pipeline
@@ -348,7 +348,7 @@ Then make sure your `<hivemind>/skills/index.yaml` includes:
     license: PolyForm-Strict-1.0.0
 ```
 
-See [hivemind/polyweaver-worker-contract.md](./hivemind/polyweaver-worker-contract.md) for relay job cards and the check files each build writes (`*_a1_qa.json`, `*_motion_qa.json`, `*_unity_qa.json`).
+See [relvark/polyweaver-worker-contract.md](./relvark/polyweaver-worker-contract.md) for relay job cards and the check files each build writes (`*_a1_qa.json`, `*_motion_qa.json`, `*_unity_qa.json`).
 
 ### Without any AI app
 
