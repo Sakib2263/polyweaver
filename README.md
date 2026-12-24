@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.png" alt="PolyWeaver Logo" width="108" />
+  <img src="assets/logo-animated.svg" alt="PolyWeaver logo: a low-poly woven knot" width="128" />
 </p>
 
 # PolyWeaver — Local Blender-First Stylized Low-Poly 3D Modeling, Animation & Unity 6 QA Studio
